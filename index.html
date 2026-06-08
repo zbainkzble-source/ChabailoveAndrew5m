@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy5MAnniversary</title>
+     <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <style>
+        body 
+        {
+            font-family: 'Itim', cursive;
+            background-color: rgb(255, 249, 240);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            margin-top: -15px;
+        }
+        button
+        {
+            font-family: 'Itim', cursive;
+            border-color: pink;
+            font-size: 20px;
+            background-color: rgb(218, 236, 255);
+        }
+        button:hover
+        {
+            color: rgb(255, 156, 180); 
+        }
+        h1
+        {
+            margin: 2rem auto;
+            text-align: center;
+            color: pink;
+            font-size: 40px;
+            text-shadow: 2px 4px 5px rgb(177, 177, 177);
+            -webkit-text-stroke: 0.1px rgb(255, 55, 105);
+            
+        }
+        h3
+        {
+            margin: 0.7rem auto;
+           text-align: center;
+           margin-top: 1px;  
+        }
+        #forq, #result 
+        {
+            text-align: center; 
+        }
+        #forq button 
+        {
+            display: inline-block;
+            margin: 10px auto;
+            min-width: 200px; 
+            padding: 10px 20px; 
+            border-radius: 15px;
+            cursor: pointer;
+            margin-top: 1px;
+            font-family: 'Itim', cursive;
+        }
+
+        #forq h2 
+        {
+            margin-bottom: 20px;
+            font-size: 32px;
+            margin-top: 1px;
+        }
+
+        .bottom-box 
+        {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .footer-bar 
+        {
+            background-color: #1a1a1a; 
+            color: #ffffff;            
+            padding: 10px 0;           
+            font-size: 16px;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+
+        .footer-content 
+        {
+            background-color: #ffffff;
+            padding: 22px 20px;        
+            width: 100%;
+            box-sizing: border-box; 
+        }
+        .footer-content h3 
+        {
+            color:  rgb(255, 153, 211);
+            font-size: 26px;
+            margin-top: -10px;
+
+        }
+
+        .footer-content p 
+        {
+            color: #eafaff;
+            font-size: 18px;
+            margin: 0;
+            margin-top: -15px;
+            margin-bottom: 15px;
+        }
+
+        a 
+        {
+            color: rgb(255, 165, 235);
+            text-decoration: underline; 
+            transition: color 0.3s;
+            margin: 0px 9px;
+        }
+
+        a:hover 
+        {
+            color: rgb(255, 88, 169); 
+        }
+
+        .persent-container 
+        {
+            width: 80%;           
+            max-width: 600px;     
+            height: 12px;        
+            background-color: #c6d4d8; 
+            border-radius: 50px;  
+            margin: 10px auto;    
+            box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.05); 
+            overflow: hidden;   
+        }
+
+        .persent-bar 
+        {
+            height: 100%;
+            background-color: pink; 
+            border-radius: 50px;       
+            transition: width 0.3s ease-in-out; 
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Happy 5 Month Anniversaryน้าาา!❤️</h1>
+
+    <div class="persent-container" id="progressBarContainer">
+        <div class="persent-bar" style="width: 40%;"></div>
+    </div>
+
+    <div id="forq"></div>
+    <p id="result"></p>
+    
+    <div class="bottom-box">
+        <div class="footer-bar">
+            Powered by Love!!
+        </div>
+    
+        <div class="footer-content">
+            <h3>อันนี้ลิงค์ของเว็บเดือนก่อนๆน้าาาา❤︎</h3>
+            <a href="https://chabailove-andrew.vercel.app/" target="_blank">ครบ1เดือนของเราา กุมภา!</a>
+            <a href="https://valentine-card-taupe-five.vercel.app/" target="_blank">Valentine_card</a>
+            <a href="https://chabaiandrew2m.vercel.app/" target="_blank">ครบรอบเดือนที่ 2 ของชาไบและแอนดริว</a>
+            <a href="https://chabaiandrew3mmmmmm.vercel.app/" target="_blank">เดือนที่ 3 เย้ๆๆ ชาไบรักแอนดริว</a>
+            <a href="https://happyandrew4m.vercel.app/" target="_blank">เดือนที่ 4 ที่เราได้อยู่ด้วยกันน</a>
+        </div>
+    </div>
+    <script>
+    let total = 0;
+    let current = 0;
+     let questions = [
+        {
+            questions : "1.แอนดริวรักชาไบไหม❤️",
+            choices :[
+                {text : "แอนดริวรักชาไบ🩷", score : 1},
+                {text : "ไม่ (แอนดริวไม่ปฏิเสธ) แอนดริวรักชาไบมากๆ🩷", score : 2},
+                {text : "แอนดริวรักชาไบมากที่สุดในพันหมื่นล้านโลกกก❤️", score : 3},
+                {text : "แอนดริวรักชาไบมากๆค้าบ รักมากๆที่สุดในพันล้านโลก ล้านล้านปี จุ๊บๆ❤️", score : 4},
+            ]
+            
+        },
+
+        {
+            questions : "2.แอนดริวของชาไบเก่งที่สุดในโลก!",
+            choices :[
+                {text : "แน่นอน แอนดริวตึง!", score : 1},
+                {text : "ขอบคุณค้าบบบ🩷", score : 2},
+                {text : "แน่นอน และแอนดริวจะทำได้🩷", score : 3},
+                {text : "ชาไบรักแอนดริวววว🩷", score : 4},
+            ]
+            
+        },
+        {
+            questions : "นี่ๆๆๆ ครบรอบ 5 เดือนแล้ววว",
+            choices :[
+                {text : "เย้ๆๆๆ🩷", score : 1},
+                {text : "อยู่ด้วยกันไปนานๆเลยนะคับ🩷 ตลอดชีวิต", score : 2},
+                {text : "แอนดริวรักชาไบมากๆๆๆ🩷", score : 3},
+                {text : "มันเป็นช่วงเวลาที่นานมากเลยนะ ดีใจมากที่ได้อยู่ด้วยกันน🩷", score : 4},
+            ]
+            
+        }
+        ,
+
+        {
+            questions : "ชาไบจะคอยอยู่กับแอนดริวเสมอน้าาาา🩷",
+            choices :[
+                {text : "ชาไบดีใจที่มีแอนดริวอยู่ตรงนี้มากๆๆๆๆ🩷", score : 1},
+                {text : "ชาไบชอบที่ได้อยู่และใช้เวลากับแอนดริว🩷", score : 2},
+                {text : "ชาไบอยากให้แอนดริวอยู่กับชาไบตลอดไป🩷", score : 3},
+                {text : "แอนดริวคนเก่งของชาไบตึงที่สุดในโลกกก แอนดริวทำได้ ชาไบจะคอยอยู่ตรงนี้นะ🩷", score : 4},
+            ]
+            
+        }
+        ,
+
+        {
+            questions : "ชาไบจะคอยโอบกอดเสมอออ",
+            choices :[
+                {text : "แอนดริวดีใจที่มีชาไบในชีวิตมากๆๆๆ🩷", score : 1},
+                {text : "ขอบคุณที่เข้ามาในชีวิตนะะะะะ🩷", score : 2},
+                {text : "จะคอยอยู๋นี่ไม่ไปไหนเลยยยย🩷", score : 3},
+                {text : "มากอดนะะะะะ🩷", score : 4},
+            ]
+            
+        }
+        ,
+
+        {
+            questions : "แอนดริวมีอะไรอยากบอกชาไบไหมม",
+            choices :[
+                {text : "มีๆๆๆๆ🩷", score : 1},
+                {text : "มีคับ มีใจจจจ🩷", score : 2},
+                {text : "มีสุดๆ🩷", score : 3},
+                {text : "มีและจะบอกตอนนี้เลย(บอกได้เลยนะคับบ)🩷", score : 4},
+            ]
+            
+        }
+        
+        
+     ]
+
+     showQ();
+
+     function showQ()
+     {
+        let quiz = document.getElementById("forq");
+        
+        let percent = (current / questions.length) * 100;
+        document.querySelector(".persent-bar").style.width = percent + "%";
+   
+
+        quiz.innerHTML = "";
+        if (current < questions.length) 
+        {
+            
+            let q = questions[current]; 
+            
+            let headQ = document.createElement("h2");
+            headQ.textContent = q.questions;
+            quiz.appendChild(headQ);
+
+            for(let i = 0; i < q.choices.length; i++) {
+                let ch = q.choices[i];
+                let alotofwater = document.createElement("button");
+                alotofwater.textContent = ch.text;
+                alotofwater.addEventListener("click", function() {
+                    choose(ch.score);
+                });
+                let skipline = document.createElement("br");
+                let skipline2 = document.createElement("br");
+                quiz.appendChild(alotofwater);
+                quiz.appendChild(skipline);
+                quiz.appendChild(skipline2);
+            }
+        } 
+        else 
+        {
+
+            document.getElementById("progressBarContainer").style.display = "none";
+
+            quiz.innerHTML = "";
+
+            let resultText = document.createElement("p");
+            let resultImg = document.createElement("img");
+    
+            resultImg.style.width = "300px"; 
+            resultImg.style.height = "auto";
+
+                if (current < questions.length) {
+    let q = questions[current]; 
+    let headQ = document.createElement("h2");
+    headQ.textContent = q.questions;
+    quiz.appendChild(headQ);
+
+    for(let i = 0; i < q.choices.length; i++) {
+        let ch = q.choices[i];
+        let alotofwater = document.createElement("button");
+        alotofwater.textContent = ch.text;
+        alotofwater.addEventListener("click", function() {
+            choose(ch.score);
+        });
+        let skipline = document.createElement("br");
+        let skipline2 = document.createElement("br");
+        quiz.appendChild(alotofwater);
+        quiz.appendChild(skipline);
+        quiz.appendChild(skipline2);
+    }
+} 
+else {
+    document.getElementById("progressBarContainer").style.display = "none";
+    quiz.innerHTML = "";
+
+    let resultText = document.createElement("p");
+    let resultImg = document.createElement("img");
+    resultImg.style.width = "300px"; 
+    resultImg.style.height = "auto";
+    resultImg.style.display = "block";
+    resultImg.style.margin = "10px auto";
+
+    let smallImg1 = document.createElement("img");
+    let smallImg2 = document.createElement("img");
+    let smallImg3 = document.createElement("img");
+
+    [smallImg1, smallImg2, smallImg3].forEach(img => {
+        img.style.width = "100px";
+        img.style.height = "auto";
+        img.style.margin = "5px";
+    });
+
+    if (total < 9) {
+        resultText.textContent = "มากอดดด แอดดริวของเค้าาา";
+        resultImg.src = "1_firstcard.png";
+        
+        smallImg2.src = "2card.png";
+        smallImg3.src = "3favorite.png";
+
+        quiz.appendChild(resultText);
+        quiz.appendChild(resultImg);
+        quiz.appendChild(document.createElement("br")); 
+        quiz.appendChild(smallImg2);
+        quiz.appendChild(smallImg3);
+    } 
+    else if (total > 8 && total < 17) {
+        resultText.textContent = "ชาไบรักแอนดริวน้าาา รักมากๆๆๆจุ๊บๆๆๆๆๆๆ";
+        resultImg.src = "2card.png";
+        
+        smallImg1.src = "1_firstcard.png";
+        smallImg3.src = "3favorite.png";
+
+        quiz.appendChild(resultText);
+        quiz.appendChild(resultImg);
+        quiz.appendChild(document.createElement("br")); 
+        quiz.appendChild(smallImg1);
+        quiz.appendChild(smallImg3);
+    } 
+    else {
+        resultText.textContent = "แอนดริวคนเก่งของชาไบบบ เก่งที่สุดดดดด ชาไบจะคอยเอาใจช่วย คอยรับฟัง คอยอยู่ข้างๆ คอยซัพพอร์ตรงนี้นะ แอนดริวจะมีชาไบเสมอเลย";
+        resultImg.src = "3favorite.png";
+        
+        smallImg1.src = "1_firstcard.png";
+        smallImg2.src = "2card.png";
+
+        quiz.appendChild(resultText);
+        quiz.appendChild(resultImg);
+        quiz.appendChild(document.createElement("br")); 
+        quiz.appendChild(smallImg1);
+        quiz.appendChild(smallImg2);
+            }
+        }
+    }
+}
+
+        function choose(score)
+        {
+            total = total+ score;
+            current++;
+            showQ();
+        }
+     
+    </script>
+</body>
+</html>
